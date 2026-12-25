@@ -9,3 +9,11 @@ sites:
   malinyoga:
     hosts:
       - malinyoga-test.89-167-20-94.sslip.io
+
+nodeSelector:
+  workload: wordpress
+tolerations:
+  - key: workload
+    operator: Equal
+    value: wordpress
+    effect: NoSchedule

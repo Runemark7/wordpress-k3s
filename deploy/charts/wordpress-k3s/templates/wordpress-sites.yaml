@@ -31,6 +31,14 @@ spec:
       labels:
         app.kubernetes.io/name: {{ $name }}
     spec:
+      {{- with $.Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $.Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: wordpress
           image: {{ $.Values.wordpress.image }}

@@ -49,3 +49,6 @@ sites:
     hosts:
       - malinyoga-test.89-167-20-94.sslip.io
     tlsSecretName: malinyoga-tls
+
+nodeSelector: {}
+tolerations: []
