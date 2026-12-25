@@ -1,0 +1,11 @@
+# Environment overrides.
+# At live DNS cutover, switch hosts below to:
+#   locketuf: ["locketuf.se", "www.locketuf.se"]
+#   malinyoga: ["malinyoga.se", "www.malinyoga.se"]
+sites:
+  locketuf:
+    hosts:
+      - locketuf-test.89-167-20-94.sslip.io
+  malinyoga:
+    hosts:
+      - malinyoga-test.89-167-20-94.sslip.io

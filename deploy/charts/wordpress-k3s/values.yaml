@@ -1,0 +1,51 @@
+secretName: wordpress-db-secrets
+
+ingress:
+  className: nginx
+  clusterIssuer: letsencrypt-prod
+  proxyBodySize: "64m"
+
+storageClassName: local-path
+
+mariadb:
+  image: mariadb:10.11
+  storage: 2Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+wordpress:
+  image: wordpress:7.1.5-php8.3-apache
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+sites:
+  locketuf:
+    enabled: true
+    dbName: locketuf
+    dbUser: locketuf
+    dbPasswordKey: locketuf-db-password
+    tablePrefixKey: locketuf-table-prefix
+    storage: 2Gi
+    hosts:
+      - locketuf-test.89-167-20-94.sslip.io
+    tlsSecretName: locketuf-tls
+  malinyoga:
+    enabled: true
+    dbName: malinyoga
+    dbUser: malinyoga
+    dbPasswordKey: malinyoga-db-password
+    tablePrefixKey: malinyoga-table-prefix
+    storage: 2Gi
+    hosts:
+      - malinyoga-test.89-167-20-94.sslip.io
+    tlsSecretName: malinyoga-tls

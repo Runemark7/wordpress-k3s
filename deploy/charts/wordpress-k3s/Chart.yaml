@@ -1,0 +1,6 @@
+apiVersion: v2
+name: wordpress-k3s
+description: Shared MariaDB and WordPress+WooCommerce sites for Hetzner k3s
+type: application
+version: 0.1.0
+appVersion: "7.1.5"
