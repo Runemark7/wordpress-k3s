@@ -1,13 +1,14 @@
-# Environment overrides.
-# At live DNS cutover, switch hosts below to:
-#   locketuf: ["locketuf.se", "www.locketuf.se"]
-#   malinyoga: ["malinyoga.se", "www.malinyoga.se"]
+# Production domains. Staging hosts kept so test URLs still route until DNS is stable.
 sites:
   locketuf:
     hosts:
+      - locketuf.se
+      - www.locketuf.se
       - locketuf-test.89-167-20-94.sslip.io
   malinyoga:
     hosts:
+      - malinyoga.se
+      - www.malinyoga.se
       - malinyoga-test.89-167-20-94.sslip.io
 
 nodeSelector:
