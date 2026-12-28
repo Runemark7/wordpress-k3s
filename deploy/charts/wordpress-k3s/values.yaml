@@ -1,9 +1,8 @@
 secretName: wordpress-db-secrets
 
 ingress:
-  className: nginx
+  className: traefik
   clusterIssuer: letsencrypt-prod
-  proxyBodySize: "64m"
 
 storageClassName: local-path
 
