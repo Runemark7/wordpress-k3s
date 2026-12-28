@@ -116,9 +116,6 @@ metadata:
   name: {{ $name }}
   annotations:
     cert-manager.io/cluster-issuer: {{ $.Values.ingress.clusterIssuer | quote }}
-    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/proxy-body-size: {{ $.Values.ingress.proxyBodySize | quote }}
 spec:
   ingressClassName: {{ $.Values.ingress.className | quote }}
   tls:
